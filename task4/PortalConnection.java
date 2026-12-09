@@ -1,4 +1,5 @@
 
+import javax.swing.plaf.nimbus.State;
 import java.sql.*; // JDBC stuff.
 import java.util.Properties;
 
@@ -31,14 +32,11 @@ public class PortalConnection {
 
     // Register a student on a course, returns a tiny JSON document (as a String)
     public String register(String student, String courseCode){
-
-      // placeholder, remove along with this comment.
-      return "{\"success\":false, \"error\":\"Registration is not implemented yet :(\"}";
-
-      // Here's a bit of useful code, use it or delete it
-      // } catch (SQLException e) {
-      //    return "{\"success\":false, \"error\":\""+getError(e)+"\"}";
-      // }
+        try (PreparedStatement s = conn.prepareStatement("INSERT INTO Registrations VALUES (student,courseCode)");){
+            return "{\"success\":true}";
+        } catch (SQLException e) {
+        return "{\"success\":false, \"error\":\"Registration failed :(\"}";
+        }
     }
 
     // Unregister a student from a course, returns a tiny JSON document (as a String)
