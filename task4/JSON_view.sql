@@ -2,6 +2,8 @@ CREATE OR REPLACE VIEW studentData AS
 SELECT idnr, jsonb_build_object(
   'student', idnr,
   'name', name,
+    'login', login,
+    'program', program,
   'finished', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
                 'course',course,
                 'grade', grade))
