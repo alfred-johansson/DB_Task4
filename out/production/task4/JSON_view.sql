@@ -4,6 +4,7 @@ SELECT idnr, jsonb_build_object(
   'name', name,
     'login', login,
     'program', program,
+    'branch', branch,
   'finished', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
                 'course',course,
                 'grade', grade))

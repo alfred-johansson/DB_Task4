@@ -32,16 +32,28 @@ public class PortalConnection {
 
     // Register a student on a course, returns a tiny JSON document (as a String)
     public String register(String student, String courseCode){
-        try (PreparedStatement s = conn.prepareStatement("INSERT INTO Registrations VALUES (student,courseCode)");){
+        String sql = "INSERT INTO Registrations VALUES (?, ?)";
+        try (PreparedStatement s = conn.prepareStatement(sql)){
+            s.setString(1,student);
+            s.setString(2,courseCode);
+            s.executeUpdate();
             return "{\"success\":true}";
         } catch (SQLException e) {
-        return "{\"success\":false, \"error\":\"Registration failed :(\"}";
+            return "{\"success\":false, \"error\":\"Registration failed :(\"}";
         }
     }
 
     // Unregister a student from a course, returns a tiny JSON document (as a String)
     public String unregister(String student, String courseCode){
-      return "{\"success\":false, \"error\":\"Unregistration is not implemented yet :(\"}";
+        String sql = "DELETE FROM Registrations WHERE student = ? AND course = ?";
+        try (PreparedStatement s = conn.prepareStatement(sql)){
+            s.setString(1,student);
+            s.setString(2,courseCode);
+            s.executeUpdate();
+            return "{\"success\":true}";
+        } catch (SQLException e) {
+            return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
+        }
     }
 
     // Return a JSON document containing lots of information about a student, it should validate against the schema found in information_schema.json

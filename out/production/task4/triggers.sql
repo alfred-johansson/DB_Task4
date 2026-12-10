@@ -44,10 +44,14 @@ CREATE FUNCTION unreg_check() RETURNS trigger AS $$
         SELECT position INTO cnt FROM WaitingList WHERE student = OLD.student AND OLD.course = course;
         SELECT student INTO temp_student FROM WaitingList WHERE position = 1 AND course = OLD.course;
 
-        IF NOT EXISTS (SELECT course FROM WaitingList WHERE course = OLD.course ) THEN 
+        IF NOT EXISTS (SELECT * FROM Registrations WHERE student = OLD.student AND course = OLD.course) THEN
+            RAISE EXCEPTION 'Failure: Student not registerd or in waitinglist';
+        END IF;
+
+        IF NOT EXISTS (SELECT course FROM WaitingList WHERE course = OLD.course ) THEN
             DELETE FROM Registered WHERE (student = OLD.student AND course = OLD.course);
             RETURN OLD;
-        END IF; 
+        END IF;
 
         IF EXISTS (SELECT * FROM WaitingList WHERE student = OLD.student AND OLD.course = course ) THEN                 
                 DELETE FROM WaitingList WHERE student = OLD.student AND OLD.course = course;
