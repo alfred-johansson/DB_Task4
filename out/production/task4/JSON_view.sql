@@ -22,9 +22,10 @@ SELECT idnr, jsonb_build_object(
     'registered', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
                 'course',course,
                 'code', code,
-                'status', status))
-                         FROM Registrations, Courses
-                         WHERE (student = B.idnr AND Registrations.course = Courses.code))
+                'status', status,
+                'position', position))
+                         FROM Registrations JOIN Courses ON (student = B.idnr AND Registrations.course = Courses.code)
+                             NATURAL LEFT JOIN WaitingList)
       ,jsonb_build_array())
 
   ) AS jsonData
