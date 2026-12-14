@@ -5,7 +5,11 @@ SELECT idnr, jsonb_build_object(
     'login', login,
     'program', program,
     'branch', branch,
-  'finished', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
+    'canGraduate', qualified,
+    'seminarCourses', seminarcourses,
+    'mathCredits',mathcredits,
+    'totalCredits', totalcredits,
+    'finished', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
                 'course',courseName,
                 'grade', grade,
                 'code', course,
@@ -14,6 +18,14 @@ SELECT idnr, jsonb_build_object(
                WHERE student = B.idnr)
               -- jsonb_agg has the quirk that it produces null instead of [] for empty results,
               --   so we coalesce the whole function result to an empty JSON array
-              , jsonb_build_array())
+              , jsonb_build_array()),
+    'registered', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
+                'course',course,
+                'code', code,
+                'status', status))
+                         FROM Registrations, Courses
+                         WHERE (student = B.idnr AND Registrations.course = Courses.code))
+      ,jsonb_build_array())
+
   ) AS jsonData
-  FROM BasicInformation B; -- You'll probably want a join here
+  FROM BasicInformation B FUll OUTER JOIN PathToGraduation P ON (B.idnr = P.student);
