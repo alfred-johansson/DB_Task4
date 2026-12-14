@@ -49,7 +49,10 @@ public class PortalConnection {
         try (PreparedStatement s = conn.prepareStatement(sql)){
             s.setString(1,student);
             s.setString(2,courseCode);
-            s.executeUpdate();
+            int r = s.executeUpdate();
+            if (r == 0){
+                return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
+            }
             return "{\"success\":true}";
         } catch (SQLException e) {
             return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
