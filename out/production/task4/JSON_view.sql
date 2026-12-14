@@ -6,8 +6,10 @@ SELECT idnr, jsonb_build_object(
     'program', program,
     'branch', branch,
   'finished', COALESCE ((SELECT jsonb_agg(jsonb_build_object(
-                'course',course,
-                'grade', grade))
+                'course',courseName,
+                'grade', grade,
+                'code', course,
+                'credits', credits))
                FROM FinishedCourses -- You'll likely need more stuff here
                WHERE student = B.idnr)
               -- jsonb_agg has the quirk that it produces null instead of [] for empty results,
