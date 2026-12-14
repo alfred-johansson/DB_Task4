@@ -45,6 +45,8 @@ public class PortalConnection {
 
     // Unregister a student from a course, returns a tiny JSON document (as a String)
     public String unregister(String student, String courseCode){
+        /* Detta är en bra version men vi insåg att den kanske var för bra för uppgiften där man skulle
+        göra en som var dålig
         String sql = "DELETE FROM Registrations WHERE student = ? AND course = ?";
         try (PreparedStatement s = conn.prepareStatement(sql)){
             s.setString(1,student);
@@ -55,6 +57,17 @@ public class PortalConnection {
             }
             return "{\"success\":true}";
         } catch (SQLException e) {
+            return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
+        }*/
+        String sql = "DELETE FROM Registrations WHERE student = '"+student+"' AND course = '"+courseCode+"'";
+        try(Statement s = conn.createStatement();){
+            int r = s.executeUpdate(sql);
+            if (r == 0){
+                return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
+            }
+            return "{\"success\":true}";
+        }
+        catch (SQLException e) {
             return "{\"success\":false, \"error\":\"Unregistration failed :(\"}";
         }
     }
