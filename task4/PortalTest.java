@@ -35,7 +35,7 @@ public class PortalTest {
          pause();
 
          // Test 5
-         System.out.println(c.register("2222222222", "CCC555"));
+         System.out.println(c.register("3333333333", "CCC444"));
          pause();
 
          // Test 6
@@ -74,9 +74,12 @@ public class PortalTest {
          System.out.println(c.unregister("2222222222", "CCC333"));
          pause();
 
-
+         prettyPrint(c.getInfo("2222222222"));
+         pause();
          // Test 9
          System.out.println(c.unregister("2222222222", "x' OR 'a' ='a"));
+         pause();
+         prettyPrint(c.getInfo("2222222222"));
          pause();
 
       } catch (ClassNotFoundException e) {
